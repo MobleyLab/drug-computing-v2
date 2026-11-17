@@ -1,6 +1,6 @@
 # A0: Is this pKa real? (pH-dependent solubility)
 
-Assignment A0 for PharmSci 275 (graduate section), Winter 2027. Students use
+Assignment A0 for PharmSci 275 (graduate section). Students use
 a coding agent to fit real pH-dependent aqueous solubility measurements,
 estimate pKa values, compare them with independent titration results, and
 judge which results make chemical sense.
