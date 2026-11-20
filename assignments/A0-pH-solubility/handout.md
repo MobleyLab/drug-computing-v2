@@ -83,8 +83,8 @@ different method, on four of the compounds.
 
 ### 1. Predict before you fit (your own work, no agent)
 For each of the six compounds, **before asking the agent to fit anything**:
-- identify or speculate about the ionizable group(s) and whether each is acidic or basic; (_hint_: look at those compound structures by using a free browser-base SMILES to structure convert [tool](https://www.moldraw.com/tools/free-chem-tools/smiles-to-structure.html)) 
-- estimate a rough pKa for each from your chemistry knowledge (or guess one); (_hint_: look up the reference pKa of your speculate ionizable group(s), then consider how substituent shift it)
+- identify or speculate about the ionizable group(s) and whether each is acidic or basic; (_hint_: look at those compound structures by using a free browser-based SMILES-to-structure conversion [tool](https://www.moldraw.com/tools/free-chem-tools/smiles-to-structure.html)) 
+- estimate a rough pKa for each from your chemistry knowledge (or guess one); (_hint_: look up the reference pKa of your proposed ionizable group(s), then consider how substituents shift it)
 - sketch or describe the log S vs. pH shape you expect. (_hint_: look at solubility equation for an monoprotic acid above, how does log S behave when pH << pKa? and when pH >> pka?)
 
 **It is OK if you're wrong here!** What we want to see is not that you're right, but that you thought about it and came up with a shape that's consistent with your understanding.
