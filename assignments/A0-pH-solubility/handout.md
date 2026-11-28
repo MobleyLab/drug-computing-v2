@@ -16,6 +16,10 @@
   - use the AI/coding agent to help with the assigned tasks below
   - use the AI/coding agent to check your own work/thinking after you do it, after which you should write your own reflections about what you learned and any updates you made
 
+Before you start, read **"How to work, and what to submit"** at the end of this
+handout: you will do the whole assignment in a **single agent session**, mark
+the start of each task in that session, and keep your written report concise.
+
 ## Why this assignment
 
 An agent can rapidly fit a curve to almost anything, in seconds, and report a
@@ -133,12 +137,34 @@ In half a page or less:
   redirect it? Give a specific example.
 - What would you check first if you were handed a new pH-solubility dataset?
 
-## What to submit
+## How to work, and what to submit
 
-1. **Your Claude session share link(s)**, covering all your work. The full
-   prompt log is part of the record we grade.
+**Do all of your work in a single agent session, and submit a single share
+link.** If you stop and come back, resume the same session rather than
+starting a new one. If you do have to start over — the session breaks, you
+lose it, you decide to restart from scratch — restart cleanly and do the whole
+assignment in the new session, so that the link you hand in covers all of your
+work from beginning to end.
+
+**Mark the start of each task in the session.** Before your first prompt for
+each task, type a line on its own containing just the task name in capitals:
+
+```
+=== TASK 2 ===
+```
+
+Nothing else — do not paste the task text or this handout into the agent.
+These markers are how we navigate your transcript, and they cost you nothing.
+They also matter here for a specific reason: Task 1 asks for your predictions
+*before* any fitting, and the transcript is where we check that.
+
+Submit all three of the following on Canvas:
+
+1. **Your Claude session share link.** The full prompt log is part of the
+   record we grade.
 2. **Your notebook** (`.ipynb`), with outputs saved, containing the agent's
-   code, plots and fits. The agent can write this.
+   code, plots and fits. The agent can write this. **This is where agent
+   output belongs.**
 3. **A short written report** (Markdown or PDF), in your own words,
    containing:
    - your Task 1 predictions;
@@ -150,7 +176,24 @@ In half a page or less:
    - your answers to Tasks 2–7, referring to the notebook's plots as
      needed.
 
-Submit all three on Canvas.
+### Writing the report
+
+The report is where we look for your judgment, so make it easy to find.
+
+- **Answer only what was asked.** Extra material does not earn extra credit.
+  It buries the reasoning we are grading, and it will cost you points rather
+  than gain them.
+- **Do not paste agent output into the report** — not transcripts, not code,
+  not plots and tables that already exist in your notebook. Cite the notebook
+  instead ("see the SAMPL8-23 fit in the notebook, Task 3"). The notebook is
+  the evidence; the report is your argument about it.
+- **Keep the short answers short.** Roughly 150 words each is plenty.
+- **Length:** about 2–3 pages, not counting figures and tables. This is
+  guidance, not a limit — but if you are well over it, you are probably
+  including things nobody asked for.
+- **The prose must be yours.** Use the agent for code, plots and fits, and to
+  check your reasoning after you have done it. Do not have it draft or edit
+  the report's text. Tasks 1 and 7 are written without the agent entirely.
 
 ## Rules for this assignment
 
