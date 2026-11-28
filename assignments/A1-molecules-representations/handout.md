@@ -1,7 +1,5 @@
 # PharmSci 175/275 — Assignment A1: What is this molecule, really?
 
-**DRAFT — needs review and testing by Luna.**
-
 - **Released:** Wed Jan 20 · **Due:** Mon Feb 1, 9:00 am (175) · Mon Feb 8,
   9:00 am (275)
 - **175:** Tasks 1–4, plus the Reflection.
@@ -17,6 +15,10 @@
   - Adhere to syllabus AI policy (explicitly note what tools you use and how; inspect what was done and decide if you agree with it; take ownership of all output and results)
   - use the AI/coding agent to help with the assigned tasks below
   - use the AI/coding agent to check your own work/thinking after you do it, after which you should write your own reflections about what you learned and any updates you made
+
+Before you start, read **"How to work, and what to submit"** at the end of this
+handout: you will do the whole assignment in a **single agent session**, mark
+the start of each task in that session, and keep your written report concise.
 
 ## Why this assignment
 
@@ -105,19 +107,35 @@ formats. For **all 54 active compounds** in `search_pool.csv`:
 4. Repeat the whole thing with **at least three different random seeds** for
    the 3D coordinate generation.
 
-Report a table: how many of the 54 survived each format, at each seed.
+Report a table: how many of the 54 survived each format, at each seed. Also
+report **which molecules failed at every seed**, as distinct from those that
+failed at some seeds and not others.
 
 **(c)** Explain your results. Your answer should address:
 - HOW did you check that this is the same molecule? Why is that a good check?
 - Why do the two formats behave differently? What information does each one
   store about the bonds in a molecule?
-- Why does the random seed change the answer at all? What does that tell you
-  about a pipeline that was tested once and appeared to work?
+- **Does the random seed change the answer at all? Why or why not?** What does
+  that tell you about a pipeline that was tested once and appeared to work?
+- Look at the molecules that failed at *every* seed. What do they have in
+  common? Does that connect to anything you saw in Task 1?
 - Pick one failure and read the error message. Does it point at the atom that
   is actually causing the problem? What would you have concluded if you were
   debugging this without knowing the cause?
 
-**(d) Short answer.** Generating 3D coordinates means choosing *one* shape
+**(d) Did the agent do what you asked?** Go back through your own prompts for
+(b) and compare them with what the agent actually did. Did it follow your
+instructions exactly, or did it add steps you did not ask for — restoring bond
+orders from a template, re-perceiving stereochemistry from the 3D coordinates,
+sanitizing or "fixing" molecules before comparing them, silently skipping
+failures?
+
+Report anything extra you find, and say whether it changed your numbers. Then
+answer the question that matters: **do you trust this result, and why?** An
+agent that quietly repairs a broken file is not doing you a favour if the
+breakage was the thing you were trying to measure.
+
+**(e) Short answer.** Generating 3D coordinates means choosing *one* shape
 for a molecule that can adopt many. What did the code choose, and how would
 you know whether that choice mattered for what you were about to do with it?
 (We return to this question later in the course.)
@@ -132,11 +150,31 @@ compounds pass, how many fail, and on which criterion.
 should not be running. If you use the standard Ro5 thresholds, say why those
 numbers and not others.
 
-**(b)** Run **one substructure search** over the same library using a SMARTS
-pattern of your choosing. Say what you were looking for and what you found.
+**(b) A substructure search, pointed at Task 4.** Properties are not the only
+way to search a library. Look ahead to the query molecule in Task 4:
 
-**(c)** Visualize a sample of what survived your filter, and a sample of what
-it removed, using `mols2grid` or an equivalent.
+```
+OC(=O)c1c(CN2C(=O)Cc3cc(Cl)ccc23)ccc4OCCOc14
+```
+
+Pick **one** chemical feature of that molecule — a carboxylic acid attached
+directly to an aromatic ring is a reasonable choice, but it is not the only
+one — write a **SMARTS** pattern for it, and search
+`library_chembl_sample.csv` for compounds that contain it. Report what you
+were looking for, how many compounds matched, and draw a few of the matches.
+
+Then check your own work:
+- **Does your SMARTS match what you think it matches?** Look at the hits and
+  at some of the misses. Would it also match something you did not intend
+  (an ester, a different ring system, a tautomer written the other way)?
+- **Did the agent change your pattern?** Agents will often "correct" a SMARTS
+  that looks wrong to them. If yours was modified, say what changed, why, and
+  whether you agree with the change. If you cannot tell from the transcript
+  whether it was modified, that is itself worth reporting.
+
+**(c)** Visualize **five** compounds that survived your filter and **five**
+that it removed, using `mols2grid` or an equivalent. For each of the five that
+were removed, give **one sentence** saying which criterion removed it.
 
 **(d) The approved-drug check.** Now run the *same* filter over
 `approved_drugs_chembl.csv`. These are drugs that reached approval — they
@@ -165,6 +203,20 @@ How many, **if any**, would your filter have thrown away? Then test whether
 that answer is stable: if you tighten your rule (for example, from "two or
 more violations" to "any violation at all"), does the number change? What if you
 loosen it?
+
+**Make that sweep into a plot.** For each of the three sets you have worked
+with — `approved_drugs_chembl.csv`, `library_chembl_sample.csv`, and the 54
+actives in `search_pool.csv` — plot how many molecules are accepted as you
+vary the number of Ro5 violations you are willing to tolerate, from 0 up to
+4. One figure, three curves.
+
+Two things to decide, and to defend in a sentence each:
+- The three sets contain 3,311, 2,000 and 54 molecules. Do you plot **raw
+  counts** or **the fraction accepted**? Say which you chose and why the
+  other one would have been misleading.
+- For the approved drugs, plot **both** the compounds as they are registered
+  and the compounds after stripping to the largest component, as in (e). The
+  gap between those two curves is a result in its own right — say what it is.
 
 In Task 4 you are going to search for exactly these compounds. Given what you
 just found, what would have happened if you had filtered the library first —
@@ -263,26 +315,73 @@ your draft.
 4. What will you check from now on, before you trust a calculation on a
    molecule you did not draw yourself?
 
-## What to submit
+## How to work, and what to submit
 
-1. **Your agent session share link(s)**, covering all your work. The full
-   prompt log is part of the record we grade.
+**Do all of your work in a single agent session, and submit a single share
+link.** If you stop and come back, resume the same session rather than
+starting a new one. If you do have to start over — the session breaks, you
+lose it, you decide to restart from scratch — restart cleanly and do the whole
+assignment in the new session, so that the link you hand in covers all of your
+work from beginning to end.
+
+**Mark the start of each task in the session.** Before your first prompt for
+each task, type a line on its own containing just the task name in capitals:
+
+```
+=== TASK 2 ===
+```
+
+Nothing else — do not paste the task text or this handout into the agent. These
+markers are how we navigate your transcript, and they cost you nothing.
+
+Submit all three of the following on Canvas:
+
+1. **Your agent session share link.** The full prompt log is part of the
+   record we grade.
 2. **Your notebook** (`.ipynb`), with outputs saved, containing the agent's
-   code, tables and figures. The agent can write this.
+   code, tables and figures. The agent can write this. **This is where agent
+   output belongs.**
 3. **A short written report** (Markdown or PDF), in your own words,
    containing:
    - your answers to the written parts of Tasks 1–4 (and Task 5, for 275),
      referring to the notebook's tables and figures as needed;
    - your Reflection.
 
-Submit all three on Canvas.
+### Writing the report
+
+The report is where we look for your judgment, so make it easy to find.
+
+- **Answer only what was asked.** Extra material does not earn extra credit.
+  It buries the reasoning we are grading, and it will cost you points rather
+  than gain them.
+- **Do not paste agent output into the report** — not transcripts, not code,
+  not tables that already exist in your notebook. Cite the notebook instead
+  ("see the round-trip table in the notebook, Task 2b"). The notebook is the
+  evidence; the report is your argument about it.
+- **Keep the short answers short.** Roughly 150 words each is plenty.
+- **Length:** about 2–3 pages for 175, 3–4 pages for 275, not counting figures
+  and tables. This is guidance, not a limit — but if you are well over it, you
+  are probably including things nobody asked for.
+- **The prose must be yours.** Use the agent for code, tables and figures, and
+  to check your reasoning after you have done it. Do not have it draft or edit
+  the report's text. The Reflection in particular is written without the agent.
 
 ## Rules for this assignment
 
+- The course AI policy applies: your prompts and your reasoning must be your
+  own. **Your Task 1 predictions and your Reflection are written without the
+  agent.** All agent usage must be disclosed.
 - Use the agent freely for code, plots and tables. Use it to check your
   reasoning *after* you have done the reasoning. Use it to help you understand concepts you don't understand. 
 - Every number in your report should be one you can point to in your
   notebook.
+- These data are public, and published analyses exist — the SAMPL4 challenge,
+  the ChEMBL entries and the 3NF8 structure have all been written about. You
+  may consult the literature, **but cite anything you use**. Reproducing a
+  published number without your own justification earns no credit; most of the
+  grade is for your reasoning.
+- Discuss approaches with classmates if you like, but don't share prompts,
+  code or written answers.
 - Where this handout asks you to predict before computing, write the
   prediction down first. You are not graded on being right. You are graded on
   whether you noticed the difference between what you expected and what you
