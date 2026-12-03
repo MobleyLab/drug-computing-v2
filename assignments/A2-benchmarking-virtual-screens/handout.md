@@ -321,6 +321,22 @@ two pages and graded on the thinking, not the length. Do not make it extremely l
 
 ## What to submit
 
+**Mark the start of each task in the session.** Before your first prompt for
+each task, type a line on its own containing just the task name in capitals:
+
+```
+=== TASK 2 ===
+```
+
+Nothing else — do not paste the task text or this handout into the agent.
+These markers are how we navigate your transcript, and they cost you nothing.
+They matter more here than in A0 and A1, for a specific reason: this
+assignment asks you to commit before computing in two places, and the markers
+are what let us see at a glance that your Task 1(d) prediction and your Task
+4(a) bar came before the results they are about. Mark Task 4's subparts too —
+`=== TASK 4a ===` before you set your bar — since that is the commitment most
+easily lost in a long docking session.
+
 1. **Your agent session share link(s)**, covering all your work. The full
    prompt log is part of the record we grade, and it is where we check that
    your Task 1(d) and Task 4(a) commitments came first.
