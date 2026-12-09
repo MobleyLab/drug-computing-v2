@@ -1,0 +1,6 @@
+# Data fetched by scripts/fetch_pxr_data.py - not redistributed here, see README
+data/pxr-challenge_*.csv
+data/PROVENANCE.txt
+
+# Student working files
+venv/
