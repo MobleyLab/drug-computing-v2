@@ -469,7 +469,11 @@ Task 4 tests it**, and the markers are what show the guess came first.
 2. **Your notebook** (`.ipynb`), with outputs saved. The agent can write this.
 3. **Your agent's project instructions** (`CLAUDE.md` or equivalent),
    containing the no-answer-key rule in your own words.
-4. **The Canvas quiz**, with the numeric answers called out above.
+4. **The Canvas quiz**, with the numeric answers called out above. **You get
+   two attempts, and no feedback in between** — the quiz will not tell you
+   whether an answer was right, and scores are released only after every
+   section's deadline has passed. There is nothing to learn from opening it
+   early; take it once your work is finished and your report is written.
 5. **A short written report** (Markdown or PDF), in your own words,
    containing:
    - your Task 2(e) guess, as you first wrote it;
@@ -513,14 +517,21 @@ answers is part of the exercise.
   Managing that is your job.
 - **Using the key in training or model selection is an academic-integrity
   violation** and will be treated as one.
-- **You will sign for it.** The Canvas quiz ends with a required statement,
-  which you check to submit:
+- **You will sign for it.** The Canvas quiz ends with a question that has two
+  answers. You pick one:
 
   > *I did not use the Analog Set 2 labels in training or model selection.*
+  >
+  > *I cannot make that statement.* Something in my workflow may have used
+  > the Analog Set 2 labels before my final model was frozen, and I have
+  > described what happened in my report.
 
-  Check it only if it is true. If something went wrong — your agent read the
-  key, you scored a model mid-development, you are not sure — say so in your
-  report instead. Reporting it costs you very little. The violation comes if you DO use the answers but do not report doing so.
+  **The second answer is not a confession, and it is not scored as one.** It
+  is there because things do go wrong — your agent reads the key, you score a
+  model mid-development, you genuinely are not sure — and we would far rather
+  know. Pick it, write what happened in your report, and you are graded on
+  everything you could still legitimately do. The violation is using the
+  answers and *not* saying so.
 
 Two things are worth knowing, and we would rather you knew them:
 
