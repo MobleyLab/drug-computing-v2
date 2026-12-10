@@ -30,14 +30,19 @@
 
 A1 ended with a similarity search that worked. You took a ligand from a
 crystal structure, ranked 534 compounds, and pulled 17 of 54 known binders
-into your top 30, which is about five times better than chance. That is the kind of
+into your top 30, about 5.6 times better than chance. That is the kind of
 number that goes into a paper.
 
 This assignment is about what that number was actually measuring.
 
-You will rebuild that search against a benchmark whose non-binders were selected for
-*testing in a real experiment and failed*, rather than fragments that happened not to bind (for reasons which perhaps could have been predicted in advance). You will find that the choice of query molecule impacts your results more than your choice of method. And you will use docking, a more expensive, physics-flavored method that people often take more seriously, and examine why it does what it
-does.
+You will rebuild that search against a benchmark whose non-binders are
+compounds somebody's model predicted *would* bind, which were then tested and
+did not. A1's fragments were tested too — the difference is that nobody had
+nominated them as likely binders in the first place. You will also measure
+which matters more to your result, the query molecule you start from or the
+method you rank with. And you will use docking, a more expensive,
+physics-flavored method that people often take more seriously, and examine
+why it does what it does.
 
 Your agent can run all of these methods. The skill being graded is your evaluation of the results, including whether
 you can say what an enrichment value does and does not establish.
@@ -139,8 +144,10 @@ writes code that assumes a column sits at a fixed position, it can return
 misaligned data without raising an error. Have it find columns by their
 header name, and sanity-check the compound count before going on.)*
 
-**(b) Pull the DUD-E data** by running `scripts/fetch_dude.py`. Read the
-script before you run it. Report the same three numbers — unique compounds, actives, and hit rate.
+**(b) Pull the DUD-E data** by running `scripts/fetch_dude.py` **with its
+defaults**. Read the script before you run it. The defaults are what make
+everyone's set the same 400 compounds; change them and your numbers are no
+longer comparable with anyone else's, or with the figures quoted here. Report the same three numbers — unique compounds, actives, and hit rate.
 
 **(c) Look at what you downloaded.** Check the CACHE SMILES for the problem
 you met in A1 Task 1(a). How many entries are affected, and what will you do
@@ -219,7 +226,12 @@ problem with your install.
 
 1. For each benchmark, compute the ROC-AUC you get from **heavy-atom count
    alone** — first ranking smaller compounds ahead of larger, then the
-   reverse. This is your null model; because potency often relates to molecular weight, this gives you the performance a method would earn for noticing nothing but molecular size/weight. Decide whether you will use "smaller compounds bind better" or "larger compounds bind better" as a null model.
+   reverse. This is your null model; because potency often relates to molecular weight, this gives you the performance a method would earn for noticing nothing but molecular size/weight. Decide whether you will use "smaller compounds bind better" or "larger
+   compounds bind better" as a null model — **declare one direction and use
+   it for both benchmarks.** Choosing per benchmark after you have seen the
+   numbers is not a pre-registration: the two directions can differ by a lot,
+   and picking afterwards means you can always report whichever looks
+   better.
 2. Write down **how much better than that null** docking would have to do
    before you would say it is adding information. Commit to the number before
    you see any docking result.

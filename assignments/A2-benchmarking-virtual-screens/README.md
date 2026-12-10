@@ -54,8 +54,7 @@ binders and the compounds that were tested and did not bind.
   agent can query it directly.
 - **Licence: CC BY 4.0**, confirmed in writing by Matthieu Schapira
   (2026-11-23). The SPR page itself carries no licence text, only an
-  attribution sentence; the CACHE site's footer applies CC BY 4.0. We could
-  therefore mirror the table and choose not to, for reason 1 above.
+  attribution sentence; the CACHE site's footer applies CC BY 4.0.
 - **The portal is the only source for the `Hit Category` column.** The
   official CACHE challenge data package for this target does not carry it and
   reports different confirmed-hit counts on different criteria. A student who
@@ -70,11 +69,11 @@ records look like.
   appears at more than one stage, and **repeat runs do not always agree.**
   How a student collapses the duplicates moves the active count by more than
   a factor of two. Task 1(a) requires them to state and defend their rule.
-- **The page's column layout changes.** It gained two columns during
-  development of this assignment, which silently broke code that addressed
-  columns by position. The handout tells students to locate columns by header
-  name and to sanity-check the compound count; if a student reports a
-  nonsense count, this is the first thing to check.
+- **The page's column layout changes**, and code that addresses columns by
+  position returns misaligned data without raising an error. The handout
+  tells students to locate columns by header name and to sanity-check the
+  compound count; if a student reports a nonsense count, this is the first
+  thing to check.
 
 ### DUD-E CDK2 — fetched by `scripts/fetch_dude.py`, in Task 1(b)
 
@@ -140,29 +139,17 @@ assignment does not have to rediscover them.
 
 ## A note for whoever maintains this
 
-The assignment's load-bearing traps are deliberate and each has a hint in the
-handout sized to be survivable:
+This assignment has several deliberate traps, each with a hint in the handout
+sized to be survivable. **They are not listed here**, because this file sits
+in the folder students download: naming them would hand over the hints the
+handout is careful to meter out.
 
-- the hits-only filter that defaults on, which would give a set with no
-  negatives in it;
-- repeat runs disagreeing, and the `Hit Category` definition that follows;
-- the score-direction error, which on one of these benchmarks produces a
-  **more** plausible-looking result than the correct one;
-- Vina skipping a ligand, continuing, and exiting successfully;
-- the receptor residue that preparation refuses.
-
-Three softer ones sit beside them, each worth a sentence if a student asks:
-the EF ceiling (an EF sitting at its maximum is not a strong result, and the
-hint in the Background asks them to compute the ceiling first); the ligand
-occupancy and multiple-copy checks in Task 4(b); and the requirement in
-Task 4(d) that the interval on ΔAUC be **paired**, since both AUCs come from
-the same compounds — an unpaired interval is wider and will let a student
-conclude "no difference" where there is one.
-
-Softening any of these removes the lesson it carries. Answers, measured
-results and the grading rubric live in the **private** instructor repository,
+They are enumerated, with what each one teaches and what softening it would
+cost, in the **private** instructor repository,
 `MobleyLab/drug-computing-v2-instructor`, under the matching folder name —
-never here.
+along with the answers, the measured results and the grading rubric. Read
+that before changing any task here: more of the wording is load-bearing than
+it looks.
 
 ## Licence
 
