@@ -120,8 +120,9 @@ ran the whole length** (count the recordings) before you analyse it.
 | C | Protein, 3 replicas × 100 ps, all at once (Task 9) | ~1 h |
 | | **Total** | **~3.5 h** |
 
-These are measured on the course's cloud machines; yours may differ by
-20% or so. Start Batch A as soon as you have done Task 1.
+Batches A and C were measured on the course's cloud machines; Batch B is an
+estimate extrapolated from a single-run timing. Yours may differ by 20% or
+so. Start Batch A as soon as you have done Task 1.
 
 **Make the movies while you wait.** The section [Movie](#movie-ungraded-make-it-while-your-simulations-run)
 near the end shows how to make interactive 3D movies of your simulations.
@@ -173,17 +174,19 @@ When the runs finish, plot all four density time series on one figure.
 
 Octanol's start is hard to see. To see a clear one, use a second liquid,
 **DMSO** (dimethyl sulfoxide): 256 molecules, packed at a very low density,
-**0.5 g/mL**, 2 fs time step, otherwise as above. Run it **twice**, at the
-same time: once with pressure control every **25** steps and once every
-**250** steps, 0.4 ns each. Have the slower run also save its coordinates
-every 2 ps, for the movie (see Movie, below).
+**0.5 g/mL**, **2 fs time step and no hydrogen mass repartitioning** —
+otherwise as above. Run it **twice**, at the same time: once with pressure
+control every **25** steps and once every **250** steps, 0.4 ns each. Have
+the **250-step run** — the one that takes longer to settle, referred to below
+as the slower run — also save its coordinates every 2 ps, for the movie (see
+Movie, below).
 
 - Plot both density time series. How long does each take to reach a steady
   density?
 - The liquid and the box are the same. Why does one take much longer?
-- Calculate the average density of the slower run twice: using every
-  recording, and discarding the start (up to t0). How big is the difference,
-  compared with the SEM (SD/√N)?
+- Calculate the average density of the slower run (barostat every 250 steps)
+  twice: using every recording, and discarding the start (up to t0). How big
+  is the difference, compared with the SEM (SD/√N)?
 - What does this say about a rule like "always throw away the first 100
   ps"?
 
@@ -241,13 +244,22 @@ handbook, not a website that copies one). Cite it.
 # Part 2 — A protein you cannot pin down
 
 The system is **T4 lysozyme L99A**, a mutant with a small cavity, binding
-**toluene** (PDB entry **4W53**). It has about 37,000 atoms once surrounded
-by water, and your machine simulates it at only a few nanoseconds per day.
+**toluene** (PDB entry **4W53**). It has about 36,600 atoms once
+surrounded by water — **36,628 in the system we supply** — and your machine
+simulates it at only a few nanoseconds per day.
 
 We supply (in `data/`, see the README):
 - an already prepared and equilibrated system, ready to simulate;
 - **three 1 ns simulations** of it that we ran, with only the protein and
   toluene saved.
+
+> **Frames in those trajectories are 10 ps apart, and the files say
+> otherwise.** The time stamps stored inside the DCD files claim 1 ps per
+> frame; they are wrong. Each file holds 100 frames covering **1 ns**, not
+> 100 ps. Take this seriously before Task 11, which compares what you see
+> against timescales in nanoseconds — trusting the stamps makes every one of
+> those comparisons wrong by a factor of ten, and nothing on screen will say
+> so. The README shows how to fix it in mdtraj.
 
 ### 8. Build it yourself (about 5 minutes of computing)
 
@@ -255,7 +267,9 @@ Have your agent build the system from the PDB entry 4W53: fix up the protein
 (missing atoms, hydrogens), keep **toluene** and give it correct chemistry
 (the PDB file does not say which bonds are double), use Sage 2.3.0 for
 toluene and a standard protein force field and water model for the rest,
-and add water and salt. **Do not simulate your build**; equilibrating it
+and add water and salt. (Ours used PDBFixer, ff14SB and TIP3P with 1.0 nm
+padding and 0.15 M NaCl. You do not have to match that, but knowing what we
+did is what makes the comparison below mean anything.) **Do not simulate your build**; equilibrating it
 would take hours.
 
 Check what your agent did:
