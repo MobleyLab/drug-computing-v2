@@ -1,0 +1,25 @@
+# PharmSci 175/275 - A3 environment (conda / mamba route)
+#
+#   conda env create -f scripts/environment.yml
+#   conda activate pharmsci-a3
+#   pip install -r scripts/requirements.txt
+#   python scripts/check_setup.py
+#
+# Use this if `python3 -m venv` is awkward on your machine, or if pip cannot
+# build something. Note the second command: this file installs Python and pip
+# ONLY, and the packages still come from requirements.txt.
+#
+# That is deliberate, not laziness. Installing the science packages from
+# conda-forge instead does not currently solve: as of 2026-12-08, conda-forge
+# RDKit 2025.09.3 wants libboost 1.86 while LightGBM 4.7.0 wants 1.90, and
+# conda refuses the pair. Relaxing either pin would change the numbers you are
+# graded on - see the note at the top of requirements.txt. Pip's wheels have
+# no such conflict, so one file pins the versions and the other just gets you
+# a Python to install them into.
+
+name: pharmsci-a3
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
