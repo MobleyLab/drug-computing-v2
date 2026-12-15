@@ -2,6 +2,9 @@
 
 *Benchmarking a virtual screen, and finding out what your benchmark measures*
 
+**ISSUE with DUD-E website - https://dude.docking.org/ is down**
+
+
 - **Released:** Wed Feb 3 · **Due:** Mon Feb 22, 9:00 am (both sections)
 - **175:** Tasks 1–4, plus the Reflection.
 - **275:** Tasks 1–5, plus the Reflection.
@@ -9,8 +12,10 @@
   unattended compute** in Task 4. Start Task 4 early; it is the one part you
   cannot do the night before.
 - **Required: connect your cloud session to a GitHub repository** before you
-  begin, following the instructions given in class and posted on Canvas. This
-  is not optional for A2. Task 4 runs for about two hours unattended, and a
+  begin, following the instructions given in class and posted on Canvas.
+  **Make sure your GitHub repo for this assignment is private.**
+  This is not optional for A2.
+  Task 4 runs for about two hours unattended, and a
   session that is not connected to a repository does not persist across
   sessions — if it ends, your work and your environment are gone and you will
   have to dock everything again. Your repository is also where your notebook
@@ -111,10 +116,10 @@ repository, [MobleyLab/drug-computing-v2](https://github.com/MobleyLab/drug-comp
 **(a) Pull the CACHE data.** The SGC publishes hit-confirmation results at
 <https://public.thesgc.org/hitconfirmation/spr.php>. The page is a form over
 a database; your agent can query it directly rather than clicking through it.
-Retrieve the Mac1 (`nsp3_SARS2`) records.
+Retrieve the Mac1 (`nsp3_SARS2` as Target Name) records.
 
-Be careful, because the page defaults to showing **confirmed hits only**, which
-would give you a set with no negatives in it at all. Turn that off.
+Be careful, because the page defaults to showing **confirmed hits only** for HTS stage, which
+would give you a set with no negatives in it at all. **Do not choose any filters**
 
 Build a table of unique compounds with SMILES and an `is_active` label.
 Report how many unique compounds you have, how many are binders, and the hit
@@ -122,9 +127,10 @@ rate. (_hint_: the raw table has far more rows than compounds — the same
 compound is measured more than once and at more than one stage, **and repeat
 runs on the same compound do not always agree with each other**. Decide how
 you are collapsing them and say so; this choice alone can move your active
-count by more than a factor of two._)
+count by more than a factor of two.)
 
-**Deciding what counts as an active is your first real decision, and it matters.** The table carries a `Hit Category` column with several
+**Deciding what counts as an active is your first real decision, and it matters.** 
+The table carries a `Hit Category` column with several
 values, and the hits-only filter does not select only the category you might
 assume. Look at what the categories are and how many compounds fall in each,
 then state the definition you are using and defend it in a sentence; are you working from
