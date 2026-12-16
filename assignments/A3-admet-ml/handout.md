@@ -111,7 +111,7 @@ everything else runs in seconds.
 
 ## The data
 
-The dataset is `openadmet/pxr-challenge-train-test` on Hugging Face, released
+The [dataset](https://huggingface.co/datasets/openadmet/pxr-challenge-train-test) is on Hugging Face, released
 CC BY 4.0. It contains:
 
 - **`pxr-challenge_TRAIN.csv`** — 4,139 compounds with pEC50 values, each with
@@ -142,7 +142,7 @@ CC BY 4.0. It contains:
 The competition is closed, so there is no server to submit to. **You will
 download the answers and score yourself.** That puts an obligation on you,
 which the rules at the end of this handout spell out: read them before you
-start.
+start. 
 
 **Retrieval and environment scripts** are in the assignment folder of the
 course repository,
@@ -152,8 +152,9 @@ into `data/`, beside the leaderboard; `scripts/requirements.txt` builds the
 environment; and `scripts/check_setup.py` tells you whether both worked
 before you start.
 
+
 **Use the pinned versions.** RDKit's descriptor list grows between releases —
-the 217 descriptors below are RDKit 2025.09's, where 2024.03 computes 210 —
+the 217 descriptors below are **RDKit 2025.09.03**, where 2024.03 computes 210 —
 so a different RDKit gives you a different feature matrix and different
 answers, with nothing on screen to warn you. `check_setup.py` checks this.
 
@@ -229,7 +230,7 @@ different things.
 **(b) Use the Phase 1 answers.** You are allowed to train on Analog Set 1's
 253 labelled compounds. **Before you run it, write down what you expect** —
 better, worse or no change, and roughly how much — in the file you will
-submit. Then run it and report both numbers.
+submit. Then run it and report both MAE values before and after.
 
 Writing the guess down first is the whole exercise; a prediction recorded
 afterwards is not a prediction. Full credit for a wrong guess honestly
@@ -290,11 +291,6 @@ improvement is worth a very different number of ranks depending on where you
 are standing, which should tell you how much a leaderboard position is worth
 as a measure of a model.
 
-> **Canvas (recorded, not graded against a key):** your final MAE, your rank
-> and tier, **the Stage 1 cross-validation MAE of that same frozen model**,
-> the changes you made, and the honesty attestation. The two MAEs are
-> reported together on purpose — see the Rules.
-
 **(e)** You are very probably not in the top tier, and quite possibly not in
 the top half — an afternoon's work does not beat teams who spent three
 months. Before Task 4 asks you *why*, write down your current best guess in
@@ -334,6 +330,9 @@ comparing the resamples to each other instead gives a different, slightly
 lower number. The comparison that matters is against the ranking you would
 actually have reported.)
 
+> **Canvas:** Mean bootstrap top-10 overlap against the full-data fit,
+> over 20 resamples
+
 **(d)** Now test the ranking directly. **Delete the top 10 descriptors
 entirely and refit.** How much worse does the model get? Then delete only the
 single highest-ranked descriptor and refit. Compare the two.
@@ -349,10 +348,6 @@ single highest-ranked descriptor and refit. Compare the two.
 **(f)** One descriptor does survive every test you ran. Name it, and say
 whether its importance makes chemical sense for PXR specifically. *(It does.
 The question is whether you can say why.)*
-
-**(g)** In two or three sentences: a colleague shows you a figure of the
-"top 20 most important descriptors" from a model like this. What do you now
-believe about that figure, and what would you ask them for?
 
 ## Task 4 — Where is the wall?
 
@@ -406,10 +401,6 @@ how much better is worth seeing.
 
 > **Canvas:** the triage AUC **of the Task 1 baseline**; and how many Analog
 > Set 2 compounds are above pEC50 > 5.
-
-Compare your AUC to the 0.90–0.96 the top-tier entries report for this same
-task. Then answer: **your regression model is mediocre. Is the model useful?**
-Useful for what, specifically, and useless for what?
 
 **(d) A short one on a different property.** A 2025 solubility model,
 **fastsolv**, is described in a paper titled *"Data-driven organic solubility
@@ -466,35 +457,30 @@ in this assignment because **Task 2(e) asks you to commit to a guess before
 Task 4 tests it**, and the markers are what show the guess came first.
 
 1. **Your agent session share link(s)**, covering all your work.
-2. **Your notebook** (`.ipynb`), with outputs saved. The agent can write this.
+2. **A `.pdf ` of the agent session from item 1**, your prompts and the agent's
+   outputs, with the `=== TASK n ===` markers visible.
 3. **Your agent's project instructions** (`CLAUDE.md` or equivalent),
    containing the no-answer-key rule in your own words.
 4. **The Canvas quiz**, with the numeric answers called out above. **You get
    two attempts, and no feedback in between** — the quiz will not tell you
    whether an answer was right, and scores are released only after every
-   section's deadline has passed. There is nothing to learn from opening it
-   early; take it once your work is finished and your report is written.
-5. **A short written report** (Markdown or PDF), in your own words,
-   containing:
-   - your Task 2(e) guess, as you first wrote it;
-   - your Stage 1 cross-validation table from Task 2(c), with the model you
-     froze marked;
-   - this results table:
+   section's deadline has passed. The time limit is one hour for the first attempt,
+   and 30 minutes for the second. There is nothing to learn from opening it early;
+   take it once your work is finished and your report is written.
+5. **A written report** (`.pdf`) with your own answers, organised by task and subsection.
+   If a subsection is work your agent did for you, just write "Check Claude output".
+   If a subsection also asks a question, answer it in the report, even when the agent did
+   the rest. For example:
+   
+   Task 1
+   - 1a - Your answers on how many compounds have a usable pEC50, the range,
+           and what a type value means in concentration units.
+   - 1b - Provide distribution plot.
+   - 1c - Check Claude output.
+   - ...
+   Continue the same way through Task 4, then the bonus (if attempted) and your Reflection. 
 
-     | Model | MAE on Analog Set 2 | Rank | Tier |
-     |---|---|---|---|
-     | Tutorial baseline (Task 1) | | | |
-     | Descriptors + Morgan, stock settings (Task 2a) | | | |
-     | Your frozen model (Task 2d) | | | |
-
-     Ranks and tiers are looked up in `activity_leaderboard.csv`, not
-     estimated.
-
-   - your answers to the written parts of Tasks 2–4, and the bonus if you
-     attempted it;
-   - your Reflection.
-
-Submit all of it on Canvas.
+Submit your **written report on GradeScope** and everything else on Canvas.
 
 ## Rules for this assignment
 
