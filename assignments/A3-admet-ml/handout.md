@@ -418,11 +418,6 @@ have to be true of a dataset for a model to reach its noise floor, and which
 of the things you found in 4(b) explains why PXR has not? What should each
 field spend its next five years of effort on?
 
-**(e) The decision question.** You have a model with MAE around 0.5 on a log
-scale — a typical prediction is off by a factor of about three in
-concentration. Name **one real decision you would make using it**, and **one
-you would refuse to make**. Be specific about both.
-
 ## Reflection *(both courses — your own words, no agent)*
 
 Do not have the agent write this, and do not have it edit your draft. One to
