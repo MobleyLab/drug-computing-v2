@@ -2,9 +2,6 @@
 
 *Benchmarking a virtual screen, and finding out what your benchmark measures*
 
-**ISSUE with DUD-E website - https://dude.docking.org/ is down**
-
-
 - **Released:** Wed Feb 3 · **Due:** Mon Feb 22, 9:00 am (both sections)
 - **175:** Tasks 1–4, plus the Reflection.
 - **275:** Tasks 1–5, plus the Reflection.
@@ -168,10 +165,10 @@ Run the **identical** search you ran in A1 Task 4 — Morgan fingerprints,
 radius 2, 2048 bits, Tanimoto — on the CACHE Mac1 set. Do not tune anything.
 
 For your query, use a ligand that was known **before** the challenge opened,
-not one of the compounds you are trying to find. Reasonable choices include
-ADP-ribose, the natural substrate (PDB 6W02), or a fragment from the XChem
+not one of the compounds you are trying to find. Two reasonable choices include
+(1) ADP-ribose the natural substrate (PDB 6W02), or (2) a fragment from the XChem
 screen (PDB 5RSG). Say which you chose and why. (_hint_: A1 Task 4(b) is a
-warning about where you get a query structure from._)
+warning about where you get a query structure from.)
 
 **(a)** Report how many actives land in your top 30, the enrichment over
 random, and the **ROC-AUC** over the whole ranking.
@@ -180,7 +177,7 @@ random, and the **ROC-AUC** over the whole ranking.
 the gap.** You still have A1's `search_pool.csv` — compare the two sets of
 non-binders directly, and say what A1's benchmark was rewarding you for.
 (_hint_: plot the molecular weight distributions of the two sets of
-non-binders on the same axes._)
+non-binders on the same axes.)
 
 **(c)** Return to your Task 1(d) prediction. Were you right? If not, what had
 you not considered?
@@ -233,7 +230,7 @@ problem with your install.
 Both go in your report, and your prompt log should show they came first. As
 in Task 1(d), being wrong costs you nothing, but we want to see that you thought about it and decided.
 
-**(b) Redock a known ligand.** Take a crystal structure with its ligand
+**(b) Redock a known ligand for CACHE.** Take a crystal structure with its ligand
 bound, remove the ligand, dock it back, and measure RMSD to the
 crystallographic pose. Check the score and see if it makes sense.
 
@@ -252,7 +249,7 @@ any result, and report both.
 single score.** Vina can reject a ligand, print a message, continue with the
 rest of the batch, and exit reporting success. If your set shrank, find out
 which compounds vanished and why. (_hint_: this is worth a one-line assertion
-in your code, not a manual check you will forget next time._)
+in your code, not a manual check you will forget next time.)
 
 *(If a receptor file is refused during preparation, do not reach for a flag
 that tells the tool to ignore bad residues until you have found out which
@@ -261,11 +258,17 @@ Deleting an important residue could make the error go away but give bad answers.
 
 **(d) Report, for each benchmark:** docking AUC with a confidence interval,
 the null AUC from (a), and **the difference between them, with a confidence
-interval on the difference.** Both numbers come from the same compounds, so
-the interval on the difference has to account for that pairing — ask your
-agent what it did, and check that it did it.
+interval on the difference.** Which benchmark, if either, clears the bar you set in (a)?
 
-Which benchmark, if either, clears the bar you set in (a)?
+Both numbers come from the same compounds, so
+the interval on the difference has to account for that pairing — ask your
+agent what it did, and check that it did it. Report your answers as a table as the following:
+
+| Benchmark  | Docking AUC | Docking 95% CI | Null AUC | ΔAUC | ΔAUC 95% CI | Cleared your bar |
+| ---------- | ----------- | -------------- | -------- | ---- | ----------- | ---------------- |
+| CACHE Mac1 |             |                |          |      |             |                  |
+| DUD-E CDK2 |             |                |          |      |             |                  |
+
 
 **(e) Find the mechanism.** Plot docking score against heavy-atom count for
 each set and report the correlation. Then re-rank by score divided by
@@ -285,18 +288,13 @@ will find values that disagree with yours. This may be because the benchmark use
 protocol, different preparation. Explain the discrepancy rather than assuming
 you erred.)*
 
-**(g) Cost.** Report your measured seconds per ligand. The full CACHE
-collection for one target runs to a few thousand compounds; some commercial
-libraries run to billions. What would this protocol cost on each, and at what
-size would you stop and use something else? Of the methods in Tasks 2–4,
-which would you deploy first on a new target, and why?
-
 ## Task 5 — Is any of this real? *(275 required; 175 optional)*
 
 **(a)** Put a confidence interval on **every** AUC you have reported in this
 assignment. State the method you used and why it suits the quantity.
 
-**(b)** Go back through your own results and mark which differences are actually significant after considering confidence intervals.
+**(b)** Go back through your own results and mark which differences 
+are actually significant after considering confidence intervals.
 Does your best fingerprint in Task 3(c) actually beat your worst? Does
 docking beat the null on either benchmark? Do the two benchmarks' docking
 results differ from each other by more than the intervals allow?
@@ -346,25 +344,19 @@ easily lost in a long docking session.
 1. **Your agent session share link(s)**, covering all your work. The full
    prompt log is part of the record we grade, and it is where we check that
    your Task 1(d) and Task 4(a) commitments came first.
-2. **Your notebook** (`.ipynb`), with outputs saved. The agent can write this.
-3. **A short written report** (Markdown or PDF), in your own words,
-   containing:
-   - your Task 1(d) prediction and your Task 4(a) bar, as you first wrote them;
-   - this results table:
+2. **A `.pdf`  of the agent session from item 1**, your prompts and the agent's outputs.
+3. A written report (`.pdf` format) with your own answers, organised by task and subsection. If a subsection is work your agent did for you, just write "Check Claude output". If a subsection also asks a question, answer it in the report, even when the agent did the rest. For example:
 
-     | Benchmark | Method | AUC | 95% CI | Null AUC (heavy atoms) | ΔAUC vs null | Cleared your bar? |
-     |---|---|---|---|---|---|---|
-     | CACHE Mac1 | Similarity (Task 2) | | | | | |
-     | CACHE Mac1 | Docking (Task 4) | | | | | |
-     | DUD-E CDK2 | Docking (Task 4) | | | | | |
+Task 1
+  
+- 1a - Report how many unique compounds, number of actives (on what criteria?), hit rate,..
+- 1b - Report the number of unique compounds, how many are actives, what is the hit rate.
+- 1c - Answer question.
+- ...
 
-     (275: intervals on every row. 175: the ΔAUC column and interval on the
-     docking rows at minimum.)
-   - your answers to the written parts, referring to the notebook's tables
-     and figures as needed;
-   - your Reflection.
+Continue the same way through the rest of the assignment and your Reflection.
 
-Submit all three on Canvas.
+Submit your written report on GradeScope and everything else on Canvas.
 
 ## Rules for this assignment
 
