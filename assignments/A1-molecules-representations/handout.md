@@ -371,6 +371,11 @@ The report is where we look for your judgment, so make it easy to find.
 - The course AI policy applies: your prompts and your reasoning must be your
   own. **Your Task 1 predictions and your Reflection are written without the
   agent.** All agent usage must be disclosed.
+- **When you submit, you will also answer three short questions about
+  your AI use:** which AI tools you used; whether you used any AI outside
+  the submitted session, and if so for what; and whether you wrote
+  your Task 1 predictions and your Reflection yourself, without the agent. Undisclosed use
+  is treated more seriously than disclosed use.
 - Use the agent freely for code, plots and tables. Use it to check your
   reasoning *after* you have done the reasoning. Use it to help you understand concepts you don't understand. 
 - Every number in your report should be one you can point to in your
