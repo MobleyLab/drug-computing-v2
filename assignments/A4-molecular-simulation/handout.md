@@ -399,7 +399,13 @@ Submit on Canvas:
 ## Rules for this assignment
 
 - The course AI policy applies: your prompts and your reasoning must be your
-  own, and all agent usage must be disclosed.
+  own, and all agent usage must be disclosed. Task 1 and the Reflection are
+  written without the agent.
+- **When you submit, you will also answer three short questions about
+  your AI use:** which AI tools you used; whether you used any AI outside
+  the submitted session, and if so for what; and whether you wrote
+  Task 1 and the Reflection yourself, without the agent. Undisclosed use
+  is treated more seriously than disclosed use.
 - Every number in your report should be one you can point to in your
   notebook.
 - You may consult the literature, **but cite anything you use**.
