@@ -533,6 +533,11 @@ Other rules:
 - The course AI policy applies: your prompts and your reasoning must be your
   own. Task 2(e) and the Reflection are written without the agent, and all
   agent usage must be disclosed.
+- **When you submit, you will also answer three short questions about
+  your AI use:** which AI tools you used; whether you used any AI outside
+  the submitted session, and if so for what; and whether you wrote
+  Task 2(e) and the Reflection yourself, without the agent. Undisclosed use
+  is treated more seriously than disclosed use.
 - Use the agent freely for code, plots and tables. Use it to check your
   reasoning *after* you have done the reasoning, and to explain things you
   don't understand.
