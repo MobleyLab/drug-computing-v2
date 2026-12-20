@@ -30,7 +30,7 @@ hours of unattended computing.
 
 | File | What it is |
 |---|---|
-| `system_hmr.xml` | OpenMM `System`: about 36,600 atoms, with heavier hydrogens for a 4 fs time step. No barostat included; add one for constant pressure |
+| `system_hmr.xml` | OpenMM `System`: about 36,600 atoms, with heavier hydrogens for a 4 fs time step. No barostat included, so it runs at constant volume (NVT); Task 9 uses it as supplied |
 | `equil_state.xml` | OpenMM `State` after minimization and 300 ps of equilibration at 300 K (positions, velocities, box) |
 | `equil.pdb` | The same structure as a PDB file; use it as the topology |
 

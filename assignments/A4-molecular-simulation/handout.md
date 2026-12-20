@@ -282,7 +282,9 @@ Check what your agent did:
 
 Starting from **our** equilibrated system, run three replicas of **100 ps**
 each, at the same time, with different random seeds (4 fs time step, as in
-the supplied system).
+the supplied system). **Run at constant volume and temperature (NVT), as
+supplied:** the system has no barostat (pressure control), so don't add one.
+That keeps your timings comparable with ours and your classmates'.
 - How fast did they run (nanoseconds per day)? How much did running three at
   once slow each one down?
 - At that speed, how long would our three 1 ns runs have taken you? How
