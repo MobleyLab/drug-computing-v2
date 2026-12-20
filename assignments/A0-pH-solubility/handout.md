@@ -199,6 +199,11 @@ The report is where we look for your judgment, so make it easy to find.
 
 - The course AI policy applies: your prompts and your reasoning must be your
   own. Tasks 1 and 7 are written without the agent. All agent usage must be disclosed.
+- **When you submit, you will also answer three short questions about
+  your AI use:** which AI tools you used; whether you used any AI outside
+  the submitted session, and if so for what; and whether you wrote
+  Tasks 1 and 7 yourself, without the agent. Undisclosed use
+  is treated more seriously than disclosed use.
 - These data are public, and published analyses exist. You may consult the
   literature, **but cite anything you use**. Reproducing a published number
   without your own justification earns no credit; most of the grade is for
