@@ -137,7 +137,7 @@ In half a page or less:
   redirect it? Give a specific example.
 - What would you check first if you were handed a new pH-solubility dataset?
 
-## How to work, and what to submit
+## How to work
 
 **Do all of your work in a single agent session, and submit a single share
 link.** If you stop and come back, resume the same session rather than
@@ -147,34 +147,57 @@ assignment in the new session, so that the link you hand in covers all of your
 work from beginning to end.
 
 **Mark the start of each task in the session.** Before your first prompt for
-each task, type a line on its own containing just the task name in capitals:
+each task, type its marker on its own line, then write your prompt below it:
 
 ```
 === TASK 2 ===
+[your prompt, in your own words]
 ```
 
 Nothing else — do not paste the task text or this handout into the agent.
 These markers are how we navigate your transcript, and they cost you nothing.
 They also matter here for a specific reason: Task 1 asks for your predictions
-*before* any fitting, and the transcript is where we check that.
+*before* any fitting, you need to write your predictions in a written report,
+and the transcript is where we check that.
 
-Submit all three of the following on Canvas:
+## What to submit 
 
+**To Canvas:**
 1. **Your Claude session share link.** The full prompt log is part of the
    record we grade.
-2. **Your notebook** (`.ipynb`), with outputs saved, containing the agent's
-   code, plots and fits. The agent can write this. **This is where agent
-   output belongs.**
-3. **A short written report** (Markdown or PDF), in your own words,
-   containing:
-   - your Task 1 predictions;
-   - this results table:
+2. **A PDF of the same session**, showing your prompts, Claude's outputs.
+3. **Your answers to the AI use questions** ("How did you use AI?"), listed under "Rules for this assignment" below. 
 
-     | ID | Model | pKa(s) ± uncertainty | Titration pKa | Difference | Trusted? (Y/N) |
-     |---|---|---|---|---|---|
+**To Gradescope:**
 
-   - your answers to Tasks 2–7, referring to the notebook's plots as
-     needed.
+4. **A written report (PDF)** in your own words, organized by task and subsection and your reflection at the end. If Claude did all the work for a subsection, write "Check Claude output." If the subsection also asks a question, you should answer it in your report. 
+
+**What goes in your report**
+- Task 1
+    For each compound: the ionizable group(s), acidic or basic, your rough pKa, and the log S vs. pH shape you expect (sketch or description).
+    If you changed your mind later, what changed it.
+
+- Task 2
+    "Check Claude output."
+    Provide Data extraction and log S vs. pH plot(s) in the report. 
+    Which pH column you used, and why.
+
+- Task 3
+    "Check Claude output."
+    Provide plots with data and fitted curves in the report. 
+    For each compound: the model you chose and why, both statistically and chemically; and how you obtained the pKa uncertainty. If two models fit about equally well, say so and explain how you chose.
+    This results table, which also covers the numbers for Tasks 4 and 6(a):
+  
+    | ID  | Model | pKa(s) ± uncertainty | Titration pKa | Difference | Trusted? (Y/N) |
+    | --- | ----- | -------------------- | ------------- | ---------- | -------------- |
+
+- Task 4 — Your explanation for each difference larger than about 0.3 units.
+
+- Task 5 — For SAMPL8-1 and for SAMPL8-23: whether a two-pKa interpretation is chemically reasonable and, where it isn't, what else could explain the shape.
+
+- Task 6 — Your answers to (a), (b) and (c).
+
+- Task 7 — Your Reflection, half a page or less.
 
 ### Writing the report
 
