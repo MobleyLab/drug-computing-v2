@@ -459,10 +459,10 @@ Task 4 tests it**, and the markers are what show the guess came first.
 4. **The Canvas quiz**, with the numeric answers called out above. **You get
    two attempts, and no feedback in between** — the quiz will not tell you
    whether an answer was right, and scores are released only after every
-   section's deadline has passed. The time limit is one hour for the first attempt,
-   and 30 minutes for the second. There is nothing to learn from opening it early;
+   section's deadline has passed. The time limit is one hour.
+   There is nothing to learn from opening it early;
    take it once your work is finished and your report is written.
-5. **A written report** (`.pdf`) with your own answers, organised by task and subsection.
+6. **A written report** (`.pdf`) with your own answers, organised by task and subsection.
    If a subsection is work your agent did for you, just write "Check Claude output".
    If a subsection also asks a question, answer it in the report, even when the agent did
    the rest. For example:
