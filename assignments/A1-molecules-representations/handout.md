@@ -315,7 +315,7 @@ your draft.
 4. What will you check from now on, before you trust a calculation on a
    molecule you did not draw yourself?
 
-## How to work, and what to submit
+## How to work 
 
 **Do all of your work in a single agent session, and submit a single share
 link.** If you stop and come back, resume the same session rather than
@@ -329,23 +329,35 @@ each task, type a line on its own containing just the task name in capitals:
 
 ```
 === TASK 2 ===
+[your prompt, in your own words]
 ```
 
 Nothing else — do not paste the task text or this handout into the agent. These
 markers are how we navigate your transcript, and they cost you nothing.
 
-Submit all three of the following on Canvas:
+## What to submit
+**To Canvas:**
 
 1. **Your agent session share link.** The full prompt log is part of the
    record we grade.
-2. **Your notebook** (`.ipynb`), with outputs saved, containing the agent's
-   code, tables and figures. The agent can write this. **This is where agent
-   output belongs.**
-3. **A short written report** (Markdown or PDF), in your own words,
-   containing:
-   - your answers to the written parts of Tasks 1–4 (and Task 5, for 275),
-     referring to the notebook's tables and figures as needed;
-   - your Reflection.
+2. **A PDF of the same session**, showing your prompts, Claude's outputs. 
+3. **Your answers to the AI use questions** ("How did you use AI?"), listed under "Rule for this assignment" below.
+
+**To Gradescope:**
+
+4. **A written report (PDF)** in your own words, organized by task and subsection, with your Reflection at the end. If Claude did all the work for a subsection, write "Check Claude output". If the subsection asks a question, make sure you answer it in your report. If the subsection asks for a plot, you also need to include that plot in the report. 
+
+**What goes in your report**
+
+- Task 1
+  
+    (a) Compute MW of metformin hydrochloride and metformin itself. Which form belongs in a property calculation, and why.
+  
+    (b) What UPPERCASE smiles of phenol gives you? Which of the two failures is more dangerous, and why.
+  
+    ...
+  
+    Continue the same way through the rest of the assignment, then the bonus (if applicable and attempted) and your Reflection.
 
 ### Writing the report
 
