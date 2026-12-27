@@ -6,19 +6,18 @@
 - **275:** Tasks 1–5, plus the Reflection.
 - Task 5 is available to 175 students as **optional extra credit**.
 
-## AI Usage
+## Before you start
 
-- Do NOT:
-  - paste this handout into your coding agent and ask it to complete the assignment
-  - have the coding agent do all of the work for you as if it were you
-- Do:
-  - Adhere to syllabus AI policy (explicitly note what tools you use and how; inspect what was done and decide if you agree with it; take ownership of all output and results)
-  - use the AI/coding agent to help with the assigned tasks below
-  - use the AI/coding agent to check your own work/thinking after you do it, after which you should write your own reflections about what you learned and any updates you made
+> ⚠️ **Do not give Claude this handout.** Do not upload, link or paste it, and
+> do not copy its questions in as prompts. **Doing so typically earns zero
+> credit and is reported as academic misconduct.**
 
-Before you start, read **"How to work, and what to submit"** at the end of this
-handout: you will do the whole assignment in a **single agent session**, mark
-the start of each task in that session, and keep your written report concise.
+Read [**How to work and what to submit**](../how-to-work.md) first. It covers
+what you may use Claude for, how to set up and mark your session, what to hand
+in, and how to write the report. All of it applies here; this handout adds only
+what is specific to A1.
+
+**Written without the agent:** your Task 1 predictions and the Reflection.
 
 ## Why this assignment
 
@@ -93,8 +92,8 @@ until a number looked wrong**, or explain how you caught all four up front.
 ## Task 2 — From SMILES to 3D, and what information different file formats throw away
 
 **(a)** Take any compound from `search_pool.csv`. Generate a 3D conformation
-from its SMILES and display it interactively with `py3Dmol`. Include the view
-in your notebook.
+from its SMILES and display it interactively with `py3Dmol`. Include a
+screenshot of the view in your report.
 
 **(b)** Now test how well 3D structures survive a round trip through two file
 formats. For **all 54 active compounds** in `search_pool.csv`:
@@ -315,93 +314,18 @@ your draft.
 4. What will you check from now on, before you trust a calculation on a
    molecule you did not draw yourself?
 
-## How to work 
-
-**Do all of your work in a single agent session, and submit a single share
-link.** If you stop and come back, resume the same session rather than
-starting a new one. If you do have to start over — the session breaks, you
-lose it, you decide to restart from scratch — restart cleanly and do the whole
-assignment in the new session, so that the link you hand in covers all of your
-work from beginning to end.
-
-**Mark the start of each task in the session.** Before your first prompt for
-each task, type a line on its own containing just the task name in capitals:
-
-```
-=== TASK 2 ===
-[your prompt, in your own words]
-```
-
-Nothing else — do not paste the task text or this handout into the agent. These
-markers are how we navigate your transcript, and they cost you nothing.
-
 ## What to submit
-**To Canvas:**
 
-1. **Your agent session share link.** The full prompt log is part of the
-   record we grade.
-2. **A PDF of the same session**, showing your prompts, Claude's outputs. 
-3. **Your answers to the AI use questions** ("How did you use AI?"), listed under "Rule for this assignment" below.
+Submit the four standard items described in
+[How to work and what to submit](../how-to-work.md): the share
+link, the session PDF and the AI-use answers on Canvas, and the written report on
+Gradescope.
 
-**To Gradescope:**
-
-4. **A written report (PDF)** in your own words, organized by task and subsection, with your Reflection at the end. If Claude did all the work for a subsection, write "Check Claude output". If the subsection asks a question, make sure you answer it in your report. If the subsection asks for a plot, you also need to include that plot in the report. 
-
-**What goes in your report**
-
-- Task 1
-  
-    (a) Compute MW of metformin hydrochloride and metformin itself. Which form belongs in a property calculation, and why.
-  
-    (b) What UPPERCASE smiles of phenol gives you? Which of the two failures is more dangerous, and why.
-  
-    ...
-  
-    Continue the same way through the rest of the assignment, then the bonus (if applicable and attempted) and your Reflection.
-
-### Writing the report
-
-The report is where we look for your judgment, so make it easy to find.
-
-- **Answer only what was asked.** Extra material does not earn extra credit.
-  It buries the reasoning we are grading, and it will cost you points rather
-  than gain them.
-- **Do not paste agent output into the report** — not transcripts, not code,
-  not tables that already exist in your notebook. Cite the notebook instead
-  ("see the round-trip table in the notebook, Task 2b"). The notebook is the
-  evidence; the report is your argument about it.
-- **Keep the short answers short.** Roughly 150 words each is plenty.
 - **Length:** about 2–3 pages for 175, 3–4 pages for 275, not counting figures
-  and tables. This is guidance, not a limit — but if you are well over it, you
-  are probably including things nobody asked for.
-- **The prose must be yours.** Use the agent for code, tables and figures, and
-  to check your reasoning after you have done it. Do not have it draft or edit
-  the report's text. The Reflection in particular is written without the agent.
-
-## Rules for this assignment
-
-- The course AI policy applies: your prompts and your reasoning must be your
-  own. **Your Task 1 predictions and your Reflection are written without the
-  agent.** All agent usage must be disclosed.
-- **When you submit, you will also answer three short questions about
-  your AI use:** which AI tools you used; whether you used any AI outside
-  the submitted session, and if so for what; and whether you wrote
-  your Task 1 predictions and your Reflection yourself, without the agent. Undisclosed use
-  is treated more seriously than disclosed use.
-- Use the agent freely for code, plots and tables. Use it to check your
-  reasoning *after* you have done the reasoning. Use it to help you understand concepts you don't understand. 
-- Every number in your report should be one you can point to in your
-  notebook.
-- These data are public, and published analyses exist — the SAMPL4 challenge,
-  the ChEMBL entries and the 3NF8 structure have all been written about. You
-  may consult the literature, **but cite anything you use**. Reproducing a
-  published number without your own justification earns no credit; most of the
-  grade is for your reasoning.
-- Discuss approaches with classmates if you like, but don't share prompts,
-  code or written answers.
-- Where this handout asks you to predict before computing, write the
-  prediction down first. You are not graded on being right. You are graded on
-  whether you noticed the difference between what you expected and what you
-  got.
-- If a result surprises you, say so. "This surprised me and here is what I
-  think is going on" is particularly valuable.
+  and tables.
+- **Where this handout asks you to predict before computing,** type the
+  prediction into the session first. You are not graded on being right. You are
+  graded on whether you noticed the difference between what you expected and
+  what you got.
+- **Published work on these data:** the SAMPL4 challenge, the ChEMBL entries and
+  the 3NF8 structure have all been written about. Cite anything you use.

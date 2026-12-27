@@ -6,19 +6,18 @@
 - **Graded for:** PharmSci 275 only
 - **Expected effort:** several hours
 
-## AI Usage
+## Before you start
 
-- Do NOT:
-  - paste this handout into your coding agent and ask it to complete the assignment
-  - have the coding agent do all of the work for you as if it were you
-- Do:
-  - Adhere to syllabus AI policy (explicitly note what tools you use and how; inspect what was done and decide if you agree with it; take ownership of all output and results)
-  - use the AI/coding agent to help with the assigned tasks below
-  - use the AI/coding agent to check your own work/thinking after you do it, after which you should write your own reflections about what you learned and any updates you made
+> ⚠️ **Do not give Claude this handout.** Do not upload, link or paste it, and
+> do not copy its questions in as prompts. **Doing so typically earns zero
+> credit and is reported as academic misconduct.**
 
-Before you start, read **"How to work, and what to submit"** at the end of this
-handout: you will do the whole assignment in a **single agent session**, mark
-the start of each task in that session, and keep your written report concise.
+Read [**How to work and what to submit**](../how-to-work.md) first. It covers
+what you may use Claude for, how to set up and mark your session, what to hand
+in, and how to write the report. All of it applies here; this handout adds only
+what is specific to A0.
+
+**Written without the agent:** Tasks 1 and 7.
 
 ## Why this assignment
 
@@ -137,53 +136,29 @@ In half a page or less:
   redirect it? Give a specific example.
 - What would you check first if you were handed a new pH-solubility dataset?
 
-## How to work
+## What to submit
 
-**Do all of your work in a single agent session, and submit a single share
-link.** If you stop and come back, resume the same session rather than
-starting a new one. If you do have to start over — the session breaks, you
-lose it, you decide to restart from scratch — restart cleanly and do the whole
-assignment in the new session, so that the link you hand in covers all of your
-work from beginning to end.
+Submit the four standard items described in
+[How to work and what to submit](../how-to-work.md): the share
+link, the session PDF and the AI-use answers on Canvas, and the written report on
+Gradescope.
 
-**Mark the start of each task in the session.** Before your first prompt for
-each task, type its marker on its own line, then write your prompt below it:
+Type your Task 1 predictions into the session under `=== TASK 1 ===` before
+any fitting. That is where we check that they came first.
 
-```
-=== TASK 2 ===
-[your prompt, in your own words]
-```
+**What goes in your report** (about 2–3 pages, not counting figures and tables)
 
-Nothing else — do not paste the task text or this handout into the agent.
-These markers are how we navigate your transcript, and they cost you nothing.
-They also matter here for a specific reason: Task 1 asks for your predictions
-*before* any fitting, you need to write your predictions in a written report,
-and the transcript is where we check that.
-
-## What to submit 
-
-**To Canvas:**
-1. **Your Claude session share link.** The full prompt log is part of the
-   record we grade.
-2. **A PDF of the same session**, showing your prompts, Claude's outputs.
-3. **Your answers to the AI use questions** ("How did you use AI?"), listed under "Rules for this assignment" below. 
-
-**To Gradescope:**
-
-4. **A written report (PDF)** in your own words, organized by task and subsection and your reflection at the end. If Claude did all the work for a subsection, write "Check Claude output." If the subsection also asks a question, you should answer it in your report. 
-
-**What goes in your report**
 - Task 1
     For each compound: the ionizable group(s), acidic or basic, your rough pKa, and the log S vs. pH shape you expect (sketch or description).
     If you changed your mind later, what changed it.
 
 - Task 2
-    "Check Claude output."
+    "Done with Claude; see Task 2 in the session."
     Provide Data extraction and log S vs. pH plot(s) in the report. 
     Which pH column you used, and why.
 
 - Task 3
-    "Check Claude output."
+    "Done with Claude; see Task 3 in the session."
     Provide plots with data and fitted curves in the report. 
     For each compound: the model you chose and why, both statistically and chemically; and how you obtained the pKa uncertainty. If two models fit about equally well, say so and explain how you chose.
     This results table, which also covers the numbers for Tasks 4 and 6(a):
@@ -198,38 +173,3 @@ and the transcript is where we check that.
 - Task 6 — Your answers to (a), (b) and (c).
 
 - Task 7 — Your Reflection, half a page or less.
-
-### Writing the report
-
-The report is where we look for your judgment, so make it easy to find.
-
-- **Answer only what was asked.** Extra material does not earn extra credit.
-  It buries the reasoning we are grading, and it will cost you points rather
-  than gain them.
-- **Do not paste agent output into the report** — not transcripts, not code,
-  not plots and tables that already exist in your notebook. Cite the notebook
-  instead ("see the SAMPL8-23 fit in the notebook, Task 3"). The notebook is
-  the evidence; the report is your argument about it.
-- **Keep the short answers short.** Roughly 150 words each is plenty.
-- **Length:** about 2–3 pages, not counting figures and tables. This is
-  guidance, not a limit — but if you are well over it, you are probably
-  including things nobody asked for.
-- **The prose must be yours.** Use the agent for code, plots and fits, and to
-  check your reasoning after you have done it. Do not have it draft or edit
-  the report's text. Tasks 1 and 7 are written without the agent entirely.
-
-## Rules for this assignment
-
-- The course AI policy applies: your prompts and your reasoning must be your
-  own. Tasks 1 and 7 are written without the agent. All agent usage must be disclosed.
-- **When you submit, you will also answer three short questions about
-  your AI use:** which AI tools you used; whether you used any AI outside
-  the submitted session, and if so for what; and whether you wrote
-  Tasks 1 and 7 yourself, without the agent. Undisclosed use
-  is treated more seriously than disclosed use.
-- These data are public, and published analyses exist. You may consult the
-  literature, **but cite anything you use**. Reproducing a published number
-  without your own justification earns no credit; most of the grade is for
-  your reasoning.
-- Discuss approaches with classmates if you like, but don't share prompts,
-  code or written answers.
