@@ -12,18 +12,18 @@
   begin, as in A2. Your simulations run for hours, and a session that is not
   connected to a repository loses its files if it ends.
 
-## AI Usage
+## Before you start
 
-- Do NOT:
-  - paste this handout into your coding agent and ask it to complete the assignment
-  - have the coding agent do all of the work for you as if it were you
-- Do:
-  - Adhere to syllabus AI policy (explicitly note what tools you use and how; inspect what was done and decide if you agree with it; take ownership of all output and results)
-  - use the AI/coding agent to help with the assigned tasks below
-  - use the AI/coding agent to check your own work/thinking after you do it, after which you should write your own reflections about what you learned and any updates you made
+> ⚠️ **Do not give Claude this handout.** Do not upload, link or paste it, and
+> do not copy its questions in as prompts. **Doing so typically earns zero
+> credit and is reported as academic misconduct.**
 
-Before you start, read **"How to work, and what to submit"** at the end of
-this handout.
+Read [**How to work and what to submit**](../how-to-work.md) first. It covers
+what you may use Claude for, how to set up and mark your session, what to hand
+in, and how to write the report. All of it applies here; this handout adds only
+what is specific to A4.
+
+**Written without the agent:** Task 1 and the Reflection.
 
 ## Why this assignment
 
@@ -341,7 +341,7 @@ it must get right.
 
 Nothing to answer here. Enjoy it.
 
-# Reflection (your own words, no agent)
+## Reflection (your own words, no agent)
 
 In half a page or less:
 - Where did the agent help most, and where did you have to check, correct
@@ -349,68 +349,25 @@ In half a page or less:
 - Before this assignment, how would you have reported the uncertainty of a
   simulation result? How would you do it now?
 
-## How to work, and what to submit
+## What to submit
 
-**Do all of your work in a single agent session, and submit a single share
-link.** If you stop and come back, resume the same session. If you have to
-start over, restart cleanly and redo the whole assignment in the new
-session, so that the link covers all of your work.
+Submit the four standard items described in
+[How to work and what to submit](../how-to-work.md): the share
+link, the session PDF and the AI-use answers on Canvas, and the written report on
+Gradescope.
 
-**Mark the start of each task in the session.** Before your first prompt for
-each task, type a line on its own containing just the task name in capitals:
+Type your Task 1 predictions into the session under `=== TASK 1 ===` before any
+simulation. That is where we check that they came first.
 
-```
-=== TASK 4 ===
-```
+Your report (about 3–4 pages, not counting figures and tables) should include:
 
-Nothing else — do not paste the task text or this handout into the agent.
-Task 1 asks for predictions *before* any simulation; the transcript is where
-we check that.
+- your Task 1 predictions, as you first wrote them;
+- this table for Part 1:
 
-Submit on Canvas:
+  | Replica | t0 (ps) | g | N_eff | Mean density (g/mL) | (1) SEM, all data | (2) SEM after t0 | (3) SD/√N_eff |
+  |---|---|---|---|---|---|---|---|
 
-1. **Your agent session share link.**
-2. **Your notebook** (`.ipynb`), with outputs saved, containing the agent's
-   code, plots and analysis. The agent can write this.
-3. **A short written report** (Markdown or PDF), in your own words,
-   containing:
-   - your Task 1 predictions, as you first wrote them;
-   - this table for Part 1:
-
-     | Replica | t0 (ps) | g | N_eff | Mean density (g/mL) | (1) SEM, all data | (2) SEM after t0 | (3) SD/√N_eff |
-     |---|---|---|---|---|---|---|---|
-
-     plus the standard deviation of the four replica means, and the
-     experimental densities with temperature and source;
-   - your answers to the other tasks, referring to the notebook's plots as
-     needed;
-   - your Reflection.
-
-### Writing the report
-
-- **Answer only what was asked.** Extra material does not earn extra credit,
-  and it buries the reasoning we are grading.
-- **Do not paste agent output into the report.** Cite the notebook instead
-  ("see the replica plot in the notebook, Task 5").
-- **Keep the short answers short.** Roughly 150 words each is plenty.
-- **Length:** about 3–4 pages, not counting figures and tables.
-- **The prose must be yours.** Use the agent for code, plots and analysis,
-  and to check your reasoning after you have done it. Task 1 and the
-  Reflection are written without the agent.
-
-## Rules for this assignment
-
-- The course AI policy applies: your prompts and your reasoning must be your
-  own, and all agent usage must be disclosed. Task 1 and the Reflection are
-  written without the agent.
-- **When you submit, you will also answer three short questions about
-  your AI use:** which AI tools you used; whether you used any AI outside
-  the submitted session, and if so for what; and whether you wrote
-  Task 1 and the Reflection yourself, without the agent. Undisclosed use
-  is treated more seriously than disclosed use.
-- Every number in your report should be one you can point to in your
-  notebook.
-- You may consult the literature, **but cite anything you use**.
-- Discuss approaches with classmates if you like, but do not share prompts,
-  code or written answers.
-- If a result surprises you, say so, and say what you think is going on.
+  plus the standard deviation of the four replica means, and the
+  experimental densities with temperature and source;
+- your answers to the other tasks, with the plots they ask for;
+- your Reflection.
