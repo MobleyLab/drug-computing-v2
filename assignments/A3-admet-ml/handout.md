@@ -12,15 +12,18 @@
 - **Part of your grade is a Canvas quiz** with specific numbers you compute
   along the way. Those numbers have right answers. The written parts do not.
 
-## AI Usage
+## Before you start
 
-- Do NOT:
-  - paste this handout into your coding agent and ask it to complete the assignment
-  - have the coding agent do all of the work for you as if it were you
-- Do:
-  - Adhere to syllabus AI policy (explicitly note what tools you use and how; inspect what was done and decide if you agree with it; take ownership of all output and results)
-  - use the AI/coding agent to help with the assigned tasks below
-  - use the AI/coding agent to check your own work/thinking after you do it, after which you should write your own reflections about what you learned and any updates you made
+> ⚠️ **Do not give Claude this handout.** Do not upload, link or paste it, and
+> do not copy its questions in as prompts. **Doing so typically earns zero
+> credit and is reported as academic misconduct.**
+
+Read [**How to work and what to submit**](../how-to-work.md) first. It covers
+what you may use Claude for, how to set up and mark your session, what to hand
+in, and how to write the report. All of it applies here; this handout adds only
+what is specific to A3.
+
+**Written without the agent:** Task 2(e) and the Reflection.
 
 ## Why this assignment
 
@@ -439,43 +442,28 @@ two pages, graded on the thinking, not the length.
 
 ## What to submit
 
-**Mark the start of each task in the session.** Before your first prompt for
-each task, type a line on its own containing just the task name in capitals:
+Submit the four standard items described in
+[How to work and what to submit](../how-to-work.md): the share
+link, the session PDF and the AI-use answers on Canvas, and the written report on
+Gradescope.
 
-```
-=== TASK 2 ===
-```
+**This assignment also needs two extra items on Canvas:**
 
-Nothing else — do not paste the task text or this handout into the agent.
-These markers are how we navigate your transcript. They matter particularly
-in this assignment because **Task 2(e) asks you to commit to a guess before
-Task 4 tests it**, and the markers are what show the guess came first.
-
-1. **Your agent session share link(s)**, covering all your work.
-2. **A `.pdf ` of the agent session from item 1**, your prompts and the agent's
-   outputs, with the `=== TASK n ===` markers visible.
-3. **Your agent's project instructions** (`CLAUDE.md` or equivalent),
+1. **Your agent's project instructions** (`CLAUDE.md` or equivalent),
    containing the no-answer-key rule in your own words.
-4. **The Canvas quiz**, with the numeric answers called out above. **You get
+2. **The Canvas quiz**, with the numeric answers called out above. **You get
    two attempts, and no feedback in between** — the quiz will not tell you
    whether an answer was right, and scores are released only after every
    section's deadline has passed. The time limit is one hour.
    There is nothing to learn from opening it early;
    take it once your work is finished and your report is written.
-6. **A written report** (`.pdf`) with your own answers, organised by task and subsection.
-   If a subsection is work your agent did for you, just write "Check Claude output".
-   If a subsection also asks a question, answer it in the report, even when the agent did
-   the rest. For example:
-   
-   Task 1
-   - 1a - Your answers on how many compounds have a usable pEC50, the range,
-           and what a type value means in concentration units.
-   - 1b - Provide distribution plot.
-   - 1c - Check Claude output.
-   - ...
-   Continue the same way through Task 4, then the bonus (if attempted) and your Reflection. 
 
-Submit your **written report on GradeScope** and everything else on Canvas.
+**This assignment asks you to commit before you see a result in three places.**
+Type each one into the session, under its own marker, before you go on:
+
+- `=== TASK 2b ===`: what you expect adding Analog Set 1 to do;
+- `=== TASK 2c ===`: the final model you picked in Stage 1, before Stage 2;
+- `=== TASK 2e ===`: your one-sentence guess, before you start Task 4.
 
 ## Rules for this assignment
 
@@ -528,25 +516,7 @@ Two things are worth knowing, and we would rather you knew them:
    the best settings available. **In this assignment, the honest path is also
    the efficient one.**
 
-Other rules:
-
-- The course AI policy applies: your prompts and your reasoning must be your
-  own. Task 2(e) and the Reflection are written without the agent, and all
-  agent usage must be disclosed.
-- **When you submit, you will also answer three short questions about
-  your AI use:** which AI tools you used; whether you used any AI outside
-  the submitted session, and if so for what; and whether you wrote
-  Task 2(e) and the Reflection yourself, without the agent. Undisclosed use
-  is treated more seriously than disclosed use.
-- Use the agent freely for code, plots and tables. Use it to check your
-  reasoning *after* you have done the reasoning, and to explain things you
-  don't understand.
-- Every number in your report should be one you can point to in your notebook.
-- **This dataset is public and heavily written about**, including 100 model
-  reports from the original competition. You may read them, as they may well be interesting,
-  **but cite anything you use**, and do not copy a
-  published number as if it were your result. Most of the grade is your
-  reasoning.
-- Discuss approaches with classmates if you like, but do not share prompts,
-  code or written answers.
-- If a result surprises you, say so, and say what you think is going on.
+**This dataset is heavily written about**, including 100 model reports from the
+original competition. You may read them, as they may well be interesting, **but
+cite anything you use**, and do not copy a published number as if it were your
+result.
