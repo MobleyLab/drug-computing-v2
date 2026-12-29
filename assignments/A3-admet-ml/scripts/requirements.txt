@@ -1,0 +1,32 @@
+# PharmSci 175/275 - A3 environment (pip / venv route)
+#
+#   python3 -m venv venv
+#   venv/bin/pip install -r scripts/requirements.txt
+#   venv/bin/python scripts/check_setup.py
+#
+# Needs Python 3.11, 3.12 or 3.13.
+#
+# THE TOP SIX ARE PINNED EXACTLY AND THAT MATTERS. A3's Canvas answers are
+# specific numbers. RDKit's descriptor list grows between releases - 2024.03
+# computes 210 descriptors where 2025.09 computes 217 - so a different RDKit
+# gives a different feature matrix, a different model and a different MAE.
+# The handout's "217 descriptors" and "205 columns" are this stack's numbers.
+# scikit-learn and LightGBM are pinned for the same reason.
+
+rdkit==2025.9.3
+scikit-learn==1.9.1
+lightgbm==4.7.0
+numpy==2.5.5
+pandas==3.1.2
+scipy==1.18.1
+
+# clean_descriptors() - the pinned NaN handling in Task 1(c)
+useful_rdkit_utils==2.0.3
+
+# Plotting (Task 1(b), Task 4). Versions are not critical.
+matplotlib>=3.8
+seaborn>=0.13
+
+# Optional: only needed to run the OpenADMET tutorial notebook yourself.
+# Delete this line if the install is slow or you plan to read it on the web.
+jupyterlab>=4.0
