@@ -15,18 +15,21 @@
   Task 4 runs for about two hours unattended, and a
   session that is not connected to a repository does not persist across
   sessions — if it ends, your work and your environment are gone and you will
-  have to dock everything again. Your repository is also where your notebook
-  and intermediate files live, and it is how you will share your work.
+  have to dock everything again. Your repository is also where your code
+  and intermediate files live.
 
-## AI Usage
+## Before you start
 
-- Do NOT:
-  - paste this handout into your coding agent and ask it to complete the assignment
-  - have the coding agent do all of the work for you as if it were you
-- Do:
-  - Adhere to syllabus AI policy (explicitly note what tools you use and how; inspect what was done and decide if you agree with it; take ownership of all output and results)
-  - use the AI/coding agent to help with the assigned tasks below
-  - use the AI/coding agent to check your own work/thinking after you do it, after which you should write your own reflections about what you learned and any updates you made
+> ⚠️ **Do not give Claude this handout.** Do not upload, link or paste it, and
+> do not copy its questions in as prompts. **Doing so typically earns zero
+> credit and is reported as academic misconduct.**
+
+Read [**How to work and what to submit**](../how-to-work.md) first. It covers
+what you may use Claude for, how to set up and mark your session, what to hand
+in, and how to write the report. All of it applies here; this handout adds only
+what is specific to A2.
+
+**Written without the agent:** Task 1(d) and the Reflection.
 
 ## Why this assignment
 
@@ -337,61 +340,16 @@ two pages and graded on the thinking, not the length. Do not make it extremely l
 
 ## What to submit
 
-**Mark the start of each task in the session.** Before your first prompt for
-each task, type a line on its own containing just the task name in capitals:
+Submit the four standard items described in
+[How to work and what to submit](../how-to-work.md): the share
+link, the session PDF and the AI-use answers on Canvas, and the written report on
+Gradescope.
 
-```
-=== TASK 2 ===
-```
+**This assignment asks you to commit before computing in two places: your
+Task 1(d) prediction and your Task 4(a) bar.** Type each one into the session
+before you compute the results it is about, and do not revise it afterwards.
+Being wrong is OK. Quietly adjusting a prediction after the fact means you miss
+the point.
 
-Nothing else — do not paste the task text or this handout into the agent.
-These markers are how we navigate your transcript, and they cost you nothing.
-They matter more here than in A0 and A1, for a specific reason: this
-assignment asks you to commit before computing in two places, and the markers
-are what let us see at a glance that your Task 1(d) prediction and your Task
-4(a) bar came before the results they are about. Mark Task 4's subparts too —
-`=== TASK 4a ===` before you set your bar — since that is the commitment most
-easily lost in a long docking session.
-
-1. **Your agent session share link(s)**, covering all your work. The full
-   prompt log is part of the record we grade, and it is where we check that
-   your Task 1(d) and Task 4(a) commitments came first.
-2. **A `.pdf`  of the agent session from item 1**, your prompts and the agent's outputs.
-3. A written report (`.pdf` format) with your own answers, organised by task and subsection. If a subsection is work your agent did for you, just write "Check Claude output". If a subsection also asks a question, answer it in the report, even when the agent did the rest. For example:
-
-Task 1
-  
-- 1a - Report how many unique compounds, number of actives (on what criteria?), hit rate,..
-- 1b - Report the number of unique compounds, how many are actives, what is the hit rate.
-- 1c - Answer question.
-- ...
-
-Continue the same way through the rest of the assignment and your Reflection.
-
-Submit your written report on GradeScope and everything else on Canvas.
-
-## Rules for this assignment
-
-- The course AI policy applies: your prompts and your reasoning must be your
-  own. Task 1(d) and the Reflection are written without the agent, and all
-  agent usage must be disclosed.
-- **When you submit, you will also answer three short questions about
-  your AI use:** which AI tools you used; whether you used any AI outside
-  the submitted session, and if so for what; and whether you wrote
-  Task 1(d) and the Reflection yourself, without the agent. Undisclosed use
-  is treated more seriously than disclosed use.
-- Use the agent freely for code, plots and tables. Use it to check your
-  reasoning *after* you have done the reasoning. Use the agent to explain ideas that you don't understand to you.
-- Every number in your report should be one you can point to in your
-  notebook.
-- **Where this handout asks you to commit before computing — Task 1(d) and
-  Task 4(a) — write it down first and do not revise it afterwards.** Being
-  wrong is OK. Quietly adjusting a prediction after the fact
-  means you miss the point.
-- Both of these benchmarks are public and published analyses of both exist.
-  You may consult the literature, **but cite anything you use.** Reproducing a
-  published number without your own justification earns no credit; most of
-  the grade is for your reasoning.
-- Discuss approaches with classmates if you like, but do not share prompts,
-  code or written answers.
-- If a result surprises you, say so, and say what you think is going on.
+Mark Task 4's subparts too, with `=== TASK 4a ===` before you set your bar. That
+is the commitment most easily lost in a long docking session.

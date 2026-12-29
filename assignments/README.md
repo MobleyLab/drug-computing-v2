@@ -2,7 +2,10 @@
 
 Homework assignments for Drug Discovery Computing Techniques (PharmSci 175/275).
 Each assignment has its own folder with a `README.md` describing its contents
-and data provenance. Submission happens on Canvas.
+and data provenance.
+
+**Start with [How to work and what to submit](how-to-work.md)**, which applies to
+every assignment. Submission is through Canvas and Gradescope.
 
 | Folder | Assignment | Course |
 |---|---|---|
