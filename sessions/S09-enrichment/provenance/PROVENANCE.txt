@@ -1,0 +1,71 @@
+PROVENANCE — S9 in-class docking exercise, DUD-E target `ada` (adenosine deaminase)
+===================================================================================
+
+Retrieval
+---------
+Source       : https://dude.docking.org/targets/ada/
+Retrieved    : 2026-12-29 18:19 UTC  (plain HTTP GET, no account)
+Files and SHA-256 (first 16 hex chars):
+
+  receptor.pdb          a6fcb220c77b63a3   177800 bytes
+  crystal_ligand.mol2   aae0f455694904ba    4522 bytes
+  actives_final.ism     3a78e269f99ecb91     5725 bytes   (93 lines)
+  decoys_final.ism      224dc864dda8c507   303915 bytes (5450 lines)
+
+Full SHA-256:
+  a6fcb220c77b63a373bb41bca62de30c8f3efed852e083b41b7be4f413956980  receptor.pdb
+  aae0f455694904bac822918fc48647498806b0ecfcc9fa6c64977c4f13e54165  crystal_ligand.mol2
+  3a78e269f99ecb91ba115f729a52e5fd316874e45f28d350ead2decef044f175  actives_final.ism
+  224dc864dda8c5074344b8c58a10bcd0fd5340226c1686fdb9fceaba139b1c19  decoys_final.ism
+
+Compound set
+------------
+Convention   : all available actives + decoys to a total of 400.
+Actives      : 93   (matches the expected count)
+Decoys       : 307  sampled from the 5450 in decoys_final.ism
+DECOY SUBSET SEED : 20260203   (Python random.Random(20260203).sample)
+Selection is made AFTER sorting all 5450 decoys by their DUD-E id, so the
+subset is reproducible even if DUD-E reorders the file.
+Multi-fragment SMILES stripped to largest fragment : 0  (none were multi-fragment)
+
+Receptor preparation
+--------------------
+Three defects in DUD-E's receptor.pdb; see the instructor notes for the full account.
+  1. No element / occupancy / B-factor columns (every ATOM line is 54 chars).  REQUIRED FIX
+  2. Catalytic zinc is `ATOM ... ZN5 522`, not `HETATM ... ZN`.                REQUIRED FIX
+  3. Residues 15 and 17 named HID (AMBER delta-protonated histidine).          COSMETIC
+Fixes applied by provenance/repair_receptor.py; output = ada_receptor.pdb (shipped).
+The zinc is RETAINED (Vina type Zn, charge +2.000) and lies inside the box.
+
+Docking
+-------
+Engine       : AutoDock Vina v1.2.5  (Ubuntu package autodock-vina 1.2.5-2build1)
+Receptor prep: meeko 0.9.0 (mk_prepare_receptor.py), RDKit 2026.09.3
+Ligand prep  : RDKit ETKDGv3, embedding seed 20260203, MMFF optimisation (500 steps)
+Box centre   : 50.212  55.970  20.033   (heavy-atom centroid of crystal_ligand.mol2)
+Box size     : 24 x 24 x 24 A
+Exhaustiveness: 8
+Vina seed    : 20260203
+Mode         : --batch, --cpu 1, four concurrent batch jobs on 4 cores
+Ligands docked: 400/400, no failures
+
+Timing (measured, this run)
+---------------------------
+Wall clock, whole run : 6955 s  = 1 h 55 min 55 s   (4 cores)
+Total CPU (user+sys)  : 19824 s = 5 h 30 min
+Per ligand, CPU       : 49.6 CPU-s
+Per ligand, wall      : 17.4 s
+Note: the four batch chunks were poorly balanced (56:52 to 1:55:54), so wall
+clock is set by the slowest chunk. Perfectly balanced, 4 cores would give
+~4956 s = 1 h 23 min.
+
+Redistribution
+--------------
+NOT committed: actives_final.ism, decoys_final.ism, and the SMILES of the 307
+ZINC decoys (ZINC terms forbid redistributing major portions; this repo is public).
+The committed score CSV therefore has an EMPTY smiles field for every decoy row.
+Decoy ids, Vina scores and heavy-atom counts ARE committed; these are our own
+measurements, not ZINC's chemical data. Anyone can regenerate the decoy SMILES
+exactly with provenance/build_set.py and the seed above.
+Committed here: the repaired receptor and the crystal ligand. These are
+structural data from the PDB and are redistributable.
