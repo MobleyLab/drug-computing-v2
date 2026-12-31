@@ -31,19 +31,60 @@ library, your search would return it against itself at a similarity of 1.000,
 and whether that self-match showed up in your results would depend on which
 tool you used.
 
+## What to compute with
+
+Use **ECFP4** — Morgan fingerprints, radius 2, 2048 bits — and **Tanimoto**
+similarity. We're naming these because every number in the exercise depends on
+them: MACCS keys or a path-based fingerprint would give you a different, and
+not wrong, set of answers, and then nobody in the room could compare results.
+
+**A cutoff of 0.6 means a Tanimoto similarity of 0.6.** This matters more than
+it sounds, because RDKit's Butina clustering wants a *distance* threshold, so a
+similarity cutoff of 0.6 is `distThresh=0.4`:
+
+```python
+from rdkit.ML.Cluster import Butina
+clusters = Butina.ClusterData(dists, n, 1.0 - sim_cutoff, isDistData=True)
+```
+
+Get that backwards and the code runs perfectly happily and gives you plausible
+numbers that mean something else.
+
+One more trap in the same function: `ClusterData` expects the distances as a
+*flat lower-triangle list*, ordered (1,0), (2,0), (2,1), (3,0) and so on. Hand
+it a square matrix, or flatten one in the wrong order, and it will not complain
+— it will just return nonsense. If your clusters look strange, check this
+before you check anything else.
+
 ## Two things that will trip you up
 
-**Ties at the cut.** If you are asked for "the top 200", be aware that the
-200th and 201st compounds have *identical* similarity to the query
-(0.2542…) — in fact four compounds share that value and only 197 are strictly
-above it. Which ones land inside your 200 depends on how your sort breaks ties,
-so your cluster counts may differ by a few from your neighbour's. This is not a
-mistake on anyone's part. It is worth knowing that a cutoff on a ranked list is
-rarely as sharp as it looks.
+**Your cluster counts will not exactly match your neighbour's, and that's fine.**
+Two separate reasons, both real:
 
-**The cutoff is a dial, not a fact.** Clustering the top 200 gives you 176
-clusters at a similarity cutoff of 0.8 and 45 at 0.5. Neither is the "right"
-answer, and nothing in the data tells you which to pick.
+*Ties at the cut.* If you're asked for "the top 200", the 200th and 201st
+compounds have identical similarity to the query (0.2542…) — four compounds
+share that value and only 197 are strictly above it. Which ones land inside
+your 200 depends on how your sort breaks ties.
+
+*Butina depends on the order you feed it.* The algorithm repeatedly takes the
+compound with the most neighbours, and when several are tied on that count, the
+winner is whichever came first in your list. So the **same** 200 compounds in a
+different order can give a different number of clusters. We've seen 80 and 81
+from identical sets of compounds.
+
+Neither is a mistake. Both are worth knowing: a cutoff on a ranked list is
+rarely as sharp as it looks, and "how many clusters are there" turns out to
+depend on things you'd never think to write down.
+
+**The diverse pick is random unless you seed it.** `MaxMinPicker` starts from a
+random compound, so you get a different twenty every run. Pass a fixed `seed=`
+if you want to be able to compare with anyone else.
+
+**The cutoff is a dial, not a fact.** Clustering the top 200 gives you about
+176 clusters at a similarity cutoff of 0.8 and about 80 at 0.6. Neither is the
+"right" answer, and nothing in the data tells you which to pick. (If your
+numbers are in that region, you're doing it right. If you get 1 cluster at 0.8,
+re-read the note about `distThresh` above.)
 
 ## Licensing
 

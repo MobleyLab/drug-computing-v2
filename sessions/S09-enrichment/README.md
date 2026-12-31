@@ -12,7 +12,7 @@ compounds, and work out whether any of them did better than nothing.
 | `ada_crystal_ligand.mol2` | The ligand from the crystal structure — your query for the similarity search |
 | `ada_receptor.pdb` | The protein, repaired and ready to use (see below) |
 | `ada_box.txt` | The docking box we used, for reference |
-| `provenance/` | How we produced the score file. You don't need it; it's here so the numbers are checkable |
+| `provenance/` | How we produced the score file — including what the docking cost, which you'll want for the last question |
 
 ## Step 0: get the compounds
 
@@ -36,6 +36,27 @@ wrong and it's worth stopping to find out what.
 **The `smiles` column in the score file is blank for the decoys**, for the
 licensing reason above. Take SMILES from `ada_compounds.csv` instead.
 
+## What to compute with
+
+So that everyone's numbers are comparable, use **ECFP4** — Morgan
+fingerprints, radius 2, 2048 bits — with **Tanimoto** similarity. The choice
+matters: MACCS keys give a noticeably different headline number on this data,
+and it isn't wrong, it's just a different question.
+
+**Rank the null by heavy-atom count, largest first.** Rank it the other way and
+you are asking a different question and will draw the opposite conclusion from
+the same data, so settle this before you compute anything.
+
+**"The enrichment plot"** is used loosely. We mean the accumulation curve:
+fraction of known actives found, against fraction of the library screened. A
+ROC curve is a close relative and worth drawing too, but they are different
+plots.
+
+Enrichment factor has a ceiling. With 93 actives in 400 compounds, the best
+possible EF at the top 10% is 400/93 = **4.30** — reached when every one of the
+top 40 is an active. If you compute exactly that, you have not made an
+arithmetic error.
+
 ## The target
 
 **Adenosine deaminase (ADA)**, an enzyme that acts on adenosine — the same
@@ -47,6 +68,17 @@ The 400 compounds are 93 known actives and 307 decoys. Decoys are compounds
 *assumed* inactive because nobody has reported otherwise — worth remembering
 when you interpret anything you compute.
 
+**The query is one of the 400.** The crystal ligand is itself a known active
+and appears in the set as compound `149191`. We've left it there on purpose.
+Decide for yourself whether to keep it in your rankings, and have a reason —
+"the thing I searched for is in the database I searched" is a situation that
+arises constantly in real work, and it is one of the easiest ways to make a
+method look better than it is.
+
+Incidentally, the crystal ligand is **not** a nucleoside, even though most of
+the actives are. It's worth looking at it before you assume what a good hit
+should look like.
+
 ## About the receptor
 
 The file DUD-E distributes will not load in standard tools: it's missing the
@@ -56,6 +88,21 @@ can get straight to the analysis.
 
 If you're curious what that involved, `provenance/repair_receptor.py` does it
 and says why. It's written for this one file, not as a general-purpose repair.
+
+## Two warnings
+
+**The hit rate in the top 10% is the same whichever way you sort the docking
+scores.** That is a genuine quirk of this particular dataset, not a bug in your
+code — the best-scoring 40 and the worst-scoring 40 happen to contain the same
+number of actives. If you spot it and start debugging, you'll lose ten minutes
+you don't have. It is also a useful thing to have seen: a single summary number
+can be completely blind to a ranking that has been turned upside down.
+
+**If a result surprises you, check it a second way and then believe it.**
+Re-derive it by a different route, or test your code on a case where you know
+the answer. What you should not do is keep adjusting things until the number
+looks the way you expected — that is how people talk themselves out of correct
+results, and this exercise is partly about noticing the temptation.
 
 ## A note on reproducibility
 
