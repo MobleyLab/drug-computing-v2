@@ -7,6 +7,7 @@ clustering a ranked list and choosing a set to test.
 |---|---|
 | `library.smi` | 2,106 compounds, SMILES + ZINC id, space-separated, one per line |
 | `query_adenosine.smi` | The query: adenosine (ZINC 3830178), same format |
+| `helpers.py` | Two small functions, for the two things that fail silently. See below |
 | `make_library.py` | How `library.smi` was built, for the record. You don't need to run it |
 
 ## Where the library comes from
@@ -53,8 +54,17 @@ numbers that mean something else.
 One more trap in the same function: `ClusterData` expects the distances as a
 *flat lower-triangle list*, ordered (1,0), (2,0), (2,1), (3,0) and so on. Hand
 it a square matrix, or flatten one in the wrong order, and it will not complain
-— it will just return nonsense. If your clusters look strange, check this
-before you check anything else.
+— it will just return nonsense, and there is no way to see that in the output.
+
+So that one is done for you, along with drawing grids:
+
+```python
+from helpers import distance_matrix, grid_image
+```
+
+Everything else — loading the file, building fingerprints, ranking, calling
+the clustering — is yours to write. It is short, and deciding what a cutoff
+*means* is most of the point of today.
 
 ## Two things that will trip you up
 

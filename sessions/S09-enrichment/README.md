@@ -12,6 +12,7 @@ compounds, and work out whether any of them did better than nothing.
 | `ada_crystal_ligand.mol2` | The ligand from the crystal structure — your query for the similarity search |
 | `ada_receptor.pdb` | The protein, repaired and ready to use (see below) |
 | `ada_box.txt` | The docking box we used, for reference |
+| `helpers.py` | Loading, fingerprints, and correct AUC / enrichment-factor / curve functions. See below |
 | `provenance/` | How we produced the score file — including what the docking cost, which you'll want for the last question |
 
 ## Step 0: get the compounds
@@ -42,6 +43,21 @@ So that everyone's numbers are comparable, use **ECFP4** — Morgan
 fingerprints, radius 2, 2048 bits — with **Tanimoto** similarity. The choice
 matters: MACCS keys give a noticeably different headline number on this data,
 and it isn't wrong, it's just a different question.
+
+`helpers.py` has all of that already, plus AUC, enrichment factor and the
+accumulation curve:
+
+```python
+from helpers import load, tanimoto_to_query, auc, ef_at, enrichment_curve
+
+rows = load()                        # 400 compounds, scores joined on id
+labels = [r["is_active"] for r in rows]
+```
+
+`auc` and `ef_at` want scores where **higher means "predicted more active"**.
+If what you are ranking by runs the other way, negate it — which means you have
+to decide which way it runs. Nothing in `helpers.py` decides that for you, and
+nothing in it tells you whether a ranking worked. That is the exercise.
 
 **Rank the null by heavy-atom count, largest first.** Rank it the other way and
 you are asking a different question and will draw the opposite conclusion from
