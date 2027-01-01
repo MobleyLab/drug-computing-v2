@@ -19,6 +19,7 @@ identical data.
 | S2 (Wed Jan 6) | PXR reporter-assay dose-response curves, from [OpenADMET/octant-pxr-htchem-blogpost](https://github.com/OpenADMET/octant-pxr-htchem-blogpost) | No licence stated ("data belong to OpenADMET/Octant") | **Fetch script** |
 | S4 (Wed Jan 13) | `ic50_compound_B.csv`, a synthetic dose-response curve made for this course | Ours (CC-BY 4.0) | **File** |
 | S5 (Wed Jan 20) | No file: the three drugs are named in the in-class prompt | — | — |
-| S9 (Wed Feb 3) | DUD-E target `ada` | DUD-E decoys come from ZINC, which can't be redistributed | **Fetch script**: A2's [`fetch_dude.py`](../assignments/A2-benchmarking-virtual-screens/scripts/fetch_dude.py) with `--target ada` |
+| S8 (Mon Feb 1) | A de-duplicated tranche of the ZINC lead-like in-stock set, plus adenosine as the query | ZINC identifiers and SMILES, already redistributed in the previous edition of this course | **Files** |
+| S9 (Wed Feb 3) | DUD-E target `ada`, plus the docking scores we computed | Compounds: DUD-E decoys come from ZINC, which can't be redistributed. Scores and repaired receptor: ours (CC-BY 4.0) | **Both**: [`fetch_ada.py`](S09-enrichment/fetch_ada.py) for the compounds, score file shipped |
 
 Later sessions are added as their hands-on data is settled.
